@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empodera Conta - Gestão Profissional</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VISUAL EMPODERA BOUTIQUE (Versão Final) --- */
+        :root {
+            --blue: #003366; 
+            --gold: #D4AF37;
+            --cream: #fdfbf7;
+            --white: #ffffff;
+            --red-despesa: #c0392b;
+        }
+
+        body { background-color: var(--cream); font-family: 'Lato', sans-serif; color: #333; padding-bottom: 80px; }
+        h1, h2, h3, h4, .serif-font { font-family: 'Playfair Display', serif; }
+
+        /* Navbar (Sem ser fixa) */
+        .navbar-custom { 
+            background: rgba(255,255,255,0.98); 
+            box-shadow: 0 4px 15px rgba(212,175,55,0.1); 
+            padding: 20px 0; 
+            margin-bottom: 20px;
+        }
+        .navbar-brand img { 
+            max-height: 140px; /* Logo Grande mantido */
+            width: auto;
+        }
+
+        /* Cards Elegantes */
+        .card-custom { border: none; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,51,102,0.08); background: var(--white); overflow: hidden; margin-bottom: 25px;}
+        
+        .section-header { background: var(--blue); color: white; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; }
+        .section-header.despesa { background: var(--red-despesa); }
+        
+        .section-config { background: #f4f8fb; padding: 20px; border-bottom: 1px solid #eef2f5; }
+
+        /* Botões */
+        .btn { border-radius: 50px; padding: 10px 20px; font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.5px; transition: all 0.2s;}
+        .btn-sm { padding: 5px 12px; font-size: 0.75rem; }
+        
+        .btn-primary { background-color: var(--blue); border: none; }
+        .btn-primary:hover { background-color: var(--gold); color: var(--blue); }
+        
+        .btn-danger-custom { background-color: var(--red-despesa); color: white; border: none; }
+        .btn-danger-custom:hover { background-color: #a93226; color: white;}
+
+        .btn-edit { color: #b88b00; border: 1px solid #ffeeba; background: #fff3cd; }
+        .btn-edit:hover { background: #ffe8a1; color: #856404; }
+
+        .btn-dup { color: #117a8b; border: 1px solid #bee5eb; background: #d1ecf1; }
+        .btn-dup:hover { background: #17a2b8; color: white; }
+
+        .form-control, .form-select { border-radius: 10px; padding: 12px; background-color: #fafafa; border: 1px solid #ddd; font-size: 0.95rem;}
+        .form-control:focus { border-color: var(--gold); box-shadow: 0 0 0 0.2rem rgba(212,175,55,0.15); background: white;}
+
+        .editing-mode { border: 2px solid var(--gold); position: relative; }
+        .editing-mode::after { content: "EDITANDO..."; position: absolute; top: 0; right: 0; background: var(--gold); color: white; font-size: 0.7rem; padding: 2px 10px; border-radius: 0 0 0 10px; font-weight: bold;}
+
+        /* Abas (Navegação) */
+        .nav-pills .nav-link { 
+            border-radius: 50px; 
+            font-weight: bold; 
+            margin: 0 5px; 
+            padding: 10px 20px;
+            border: 1px solid transparent;
+        }
+        .nav-pills .nav-link.receita-tab { color: var(--blue); border-color: var(--blue); }
+        .nav-pills .nav-link.receita-tab.active { background-color: var(--blue); color: white !important; }
+        .nav-pills .nav-link.despesa-tab { color: var(--red-despesa); border-color: var(--red-despesa); }
+        .nav-pills .nav-link.despesa-tab.active { background-color: var(--red-despesa); color: white !important; }
+        .nav-pills .nav-link.backup-tab { color: #666; border-color: #ccc; }
+        .nav-pills .nav-link.backup-tab.active { background-color: #666; color: white !important; }
+
+        .footer { border-top: 4px solid var(--gold); background: var(--blue); color: white; padding: 40px 0; margin-top: 40px; }
+        .footer a { color: var(--gold); text-decoration: none; font-size: 1.2rem; margin: 0 10px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-custom">
+        <div class="container justify-content-center">
+            <a class="navbar-brand" href="#">
+                <img src="logo.png" alt="Empodera Conta" id="logoImage">
+                <span id="logoText" style="display:none; color:var(--blue);" class="serif-font fs-3">EMPODERA CONTA</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="container py-3">
+        
+        <div class="row g-3 mb-4">
+            <div class="col-6">
+                <div class="card card-custom p-3 text-center border-start border-4 border-primary h-100 d-flex flex-column justify-content-center">
+                    <small class="text-uppercase text-muted fw-bold mb-1">Total Receitas</small>
+                    <h3 class="serif-font text-primary mb-0" id="dashReceita">R$ 0,00</h3>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="card card-custom p-3 text-center border-start border-4 border-danger h-100 d-flex flex-column justify-content-center">
+                    <small class="text-uppercase text-muted fw-bold mb-1">Total Despesas</small>
+                    <h3 class="serif-font text-danger mb-0" id="dashDespesa">R$ 0,00</h3>
+                </div>
+            </div>
+        </div>
+
+        <ul class="nav nav-pills justify-content-center mb-4" id="pills-tab" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link receita-tab active" data-bs-toggle="pill" data-bs-target="#pills-receita" type="button">RECEITAS</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link despesa-tab" data-bs-toggle="pill" data-bs-target="#pills-despesa" type="button">DESPESAS</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link backup-tab" data-bs-toggle="pill" data-bs-target="#pills-backup" type="button">BACKUP</button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            
+            <div class="tab-pane fade show active" id="pills-receita">
+                <div class="card card-custom" id="cardFormReceita">
+                    <div class="section-header">
+                        <span class="fw-bold fs-5"><i class="bi bi-wallet2 me-2"></i> Receitas (Carnê Leão)</span>
+                    </div>
+                    
+                    <div class="section-config">
+                        <div class="row g-2 align-items-end">
+                            <div class="col-md-3">
+                                <label class="small text-muted fw-bold text-uppercase">Seu CPF</label>
+                                <input type="text" id="profCpf" class="form-control form-control-sm" onchange="salvarConfig()" placeholder="000.000.000-00">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="small text-muted fw-bold text-uppercase">Registro (CRM/OAB/CRC)</label>
+                                <input type="text" id="profReg" class="form-control form-control-sm" onchange="salvarConfig()">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="small text-muted fw-bold text-uppercase">Ocupação Principal</label>
+                                <select id="profOcupacao" class="form-select form-select-sm" onchange="salvarConfig()">
+                                    <option value="">Selecione...</option>
+                                    <optgroup label="Saúde">
+                                        <option value="225">225 - Médico</option>
+                                        <option value="226">226 - Odontólogo</option>
+                                        <option value="255">255 - Psicólogo</option>
+                                        <option value="230">230 - Fonoaudiólogo</option>
+                                        <option value="231">231 - Fisioterapeuta</option>
+                                        <option value="229">229 - Nutricionista</option>
+                                        <option value="232">232 - Terapeuta Ocupacional</option>
+                                    </optgroup>
+                                    <optgroup label="Jurídico e Contábil">
+                                        <option value="241">241 - Advogado</option>
+                                        <option value="242">242 - Contador / Auditor</option>
+                                        <option value="352">352 - Despachante Documentalista</option>
+                                    </optgroup>
+                                    <optgroup label="Outros">
+                                        <option value="211">211 - Engenheiro / Arquiteto</option>
+                                        <option value="000">Outra Atividade (Genérico)</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-body p-4">
+                        <form id="formReceita">
+                            <input type="hidden" id="recIdEdit"> 
+                            
+                            <div class="row g-3">
+                                <div class="col-6 col-md-3">
+                                    <label class="small text-muted fw-bold text-uppercase">Data Pagto *</label>
+                                    <input type="date" id="recData" class="form-control">
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <label class="small text-muted fw-bold text-uppercase">Data Serviço</label>
+                                    <input type="date" id="recDataServico" class="form-control">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="small text-muted fw-bold text-uppercase">Valor (R$) *</label>
+                                    <input type="number" id="recValor" class="form-control" placeholder="0,00" step="0.01">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="small text-muted fw-bold text-uppercase">CPF Pagador *</label>
+                                    <input type="text" id="recCpfPag" class="form-control" placeholder="Apenas números">
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <label class="small text-muted fw-bold text-uppercase">CPF Beneficiário</label>
+                                    <div class="input-group">
+                                        <input type="text" id="recCpfBen" class="form-control">
+                                        <button class="btn btn-outline-secondary" type="button" onclick="copiarCpf()" title="Mesmo CPF"><i class="bi bi-files"></i></button>
+                                    </div>
+                                    <div class="form-check mt-1">
+                                        <input class="form-check-input" type="checkbox" id="checkMesmoCpf" onchange="copiarCpfCheckbox()">
+                                        <label class="form-check-label small text-muted">Mesmo do pagador</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <label class="small text-muted fw-bold text-uppercase">Descrição do Serviço *</label>
+                                    <input type="text" id="recDesc" class="form-control" placeholder="Ex: Honorários / Consulta...">
+                                </div>
+                                
+                                <div class="col-12 mt-4 d-flex gap-2">
+                                    <button type="button" id="btnSalvarRec" class="btn btn-primary flex-grow-1 py-3" onclick="salvarReceita()">+ ADICIONAR RECIBO</button>
+                                    <button type="button" id="btnCancelRec" class="btn btn-outline-secondary d-none" onclick="cancelarEdicao('receita')">Cancelar</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card card-custom p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                        <h5 class="serif-font text-primary m-0">Histórico de Receitas</h5>
+                        <button class="btn btn-outline-danger btn-sm rounded-pill" onclick="limparLista('receita')">Limpar Tudo</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle" id="tabelaReceitas">
+                            <thead class="table-light small text-muted text-uppercase"><tr><th>Datas</th><th>CPFs</th><th>Descrição</th><th>Valor</th><th class="text-end" style="min-width: 140px;">Ações</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                        <div id="msgReceitaVazia" class="text-center py-5 text-muted small">Nenhum registro encontrado.</div>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4 pt-2">
+                         <button class="btn btn-outline-secondary" onclick="repetirUltimoRec()" title="Preenche dados do último paciente lançado"><i class="bi bi-arrow-counterclockwise"></i> Repetir Último Paciente</button>
+                         <button class="btn btn-outline-success" onclick="exportarExcel('receita')"><i class="bi bi-file-excel"></i> Baixar Excel</button>
+                         <button class="btn btn-success" onclick="exportarCarneLeao()"><i class="bi bi-bank"></i> Importar Carnê Leão</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="pills-despesa">
+                <div class="card card-custom" id="cardFormDespesa">
+                    <div class="section-header despesa">
+                        <span class="fw-bold fs-5"><i class="bi bi-cart-dash me-2"></i> Despesas Dedutíveis</span>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="formDespesa">
+                            <input type="hidden" id="despIdEdit">
+                            
+                            <div class="alert alert-light border small text-muted mb-4 rounded-3">
+                                <i class="bi bi-pencil-square text-danger me-1"></i> Você pode selecionar uma categoria da lista ou <strong>digitar uma nova</strong>.
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-6 col-md-3">
+                                    <label class="small text-muted fw-bold text-uppercase">Data Pagto *</label>
+                                    <input type="date" id="despData" class="form-control">
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <label class="small text-muted fw-bold text-uppercase">Valor (R$) *</label>
+                                    <input type="number" id="despValor" class="form-control" placeholder="0,00" step="0.01">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="small text-muted fw-bold text-uppercase">Categoria / Natureza *</label>
+                                    <input class="form-control" list="listaCategorias" id="despCategoria" placeholder="Selecione ou digite...">
+                                    <datalist id="listaCategorias">
+                                        <option value="Aluguel de imóvel profissional">
+                                        <option value="Condomínio">
+                                        <option value="IPTU">
+                                        <option value="Energia elétrica">
+                                        <option value="Água e Esgoto">
+                                        <option value="Telefone/Internet">
+                                        <option value="ISS">
+                                        <option value="Taxas de Conselho (CRM/OAB/CRC)">
+                                        <option value="Previdência Oficial (INSS)">
+                                        <option value="Material de Consumo">
+                                        <option value="Folha de Pagamento">
+                                        <option value="Honorários Contábeis">
+                                        <option value="Propaganda e Publicidade">
+                                        <option value="Congressos e Seminários">
+                                    </datalist>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="small text-muted fw-bold text-uppercase">Detalhes / Fornecedor</label>
+                                    <input type="text" id="despDesc" class="form-control" placeholder="Ex: Imobiliária Silva / Papelaria...">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="small text-muted fw-bold text-uppercase">CPF/CNPJ Fornecedor</label>
+                                    <input type="text" id="despDoc" class="form-control">
+                                </div>
+                                
+                                <div class="col-12 mt-4 d-flex gap-2">
+                                    <button type="button" id="btnSalvarDesp" class="btn btn-danger-custom flex-grow-1 py-3" onclick="salvarDespesa()">+ ADICIONAR DESPESA</button>
+                                    <button type="button" id="btnCancelDesp" class="btn btn-outline-secondary d-none" onclick="cancelarEdicao('despesa')">Cancelar</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card card-custom p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                        <h5 class="serif-font text-danger m-0">Histórico de Despesas</h5>
+                        <button class="btn btn-outline-danger btn-sm rounded-pill" onclick="limparLista('despesa')">Limpar Tudo</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle" id="tabelaDespesas">
+                            <thead class="table-light small text-muted text-uppercase"><tr><th>Data</th><th>Categoria/Desc</th><th>Valor</th><th class="text-end" style="min-width: 140px;">Ações</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                        <div id="msgDespesaVazia" class="text-center py-5 text-muted small">Nenhuma despesa lançada.</div>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4 pt-2">
+                         <button class="btn btn-outline-danger" onclick="exportarExcel('despesa')"><i class="bi bi-file-excel"></i> Baixar Excel</button>
+                         <button class="btn btn-danger-custom" onclick="exportarCarneLeaoDespesa()"><i class="bi bi-bank"></i> Importar Carnê Leão</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="pills-backup">
+                <div class="card card-custom p-5 text-center">
+                    <i class="bi bi-shield-lock display-1 text-primary mb-3 op-50"></i>
+                    <h2 class="serif-font mb-3">Segurança dos Dados</h2>
+                    <p class="text-muted mb-4">Seus dados são salvos automaticamente <strong>neste navegador</strong>. <br>Para mudar de computador ou garantir segurança extra, faça backups regulares.</p>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                        <button class="btn btn-primary px-4 py-3" onclick="baixarBackup()"><i class="bi bi-download me-2"></i> Baixar Backup</button>
+                        <div style="position: relative;">
+                            <input type="file" id="fileBackup" style="position: absolute; left: 0; top: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer;" onchange="restaurarBackup(this)">
+                            <button class="btn btn-outline-secondary px-4 py-3"><i class="bi bi-upload me-2"></i> Restaurar Backup</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer text-center">
+        <div class="container">
+            <h4 class="serif-font mb-0" style="color: var(--gold);">Veronica Maciel</h4>
+            <p class="small opacity-75 mb-3">Contadora Especialista | CRC 138488</p>
+            <div class="d-flex justify-content-center gap-4 fs-4">
+                <a href="https://wa.me/5521988555976"><i class="bi bi-whatsapp"></i></a>
+                <a href="mailto:veronicamaciel@empoderaconta.com.br"><i class="bi bi-envelope"></i></a>
+                <a href="https://instagram.com/contadora.veronica"><i class="bi bi-instagram"></i></a>
+            </div>
+            <div class="mt-4 small opacity-50">Empodera Conta © 2025</div>
+        </div>
+    </footer>
+
+<script>
+    let transacoes = [];
+    let config = { cpf: '', reg: '', ocupacao: '' };
+
+    window.onload = function() {
+        carregarDados();
+        verificarLogo();
+        const hoje = new Date().toISOString().split('T')[0];
+        document.getElementById('recData').value = hoje;
+        document.getElementById('recDataServico').value = hoje;
+        document.getElementById('despData').value = hoje;
+    };
+
+    function carregarDados() {
+        const db = localStorage.getItem('empodera_v6') || localStorage.getItem('empodera_v5');
+        if(db) {
+            const data = JSON.parse(db);
+            transacoes = data.transacoes || [];
+            config = data.config || {};
+            
+            document.getElementById('profCpf').value = config.cpf || '';
+            document.getElementById('profReg').value = config.reg || '';
+            document.getElementById('profOcupacao').value = config.ocupacao || '';
+        }
+        atualizarTabelas();
+    }
+
+    function salvarLocal() {
+        localStorage.setItem('empodera_v6', JSON.stringify({ transacoes, config }));
+        atualizarTabelas();
+    }
+
+    function salvarConfig() {
+        config.cpf = document.getElementById('profCpf').value;
+        config.reg = document.getElementById('profReg').value;
+        config.ocupacao = document.getElementById('profOcupacao').value;
+        salvarLocal();
+    }
+
+    // --- RECEITA ---
+    function salvarReceita() {
+        const idEdit = document.getElementById('recIdEdit').value;
+        const dados = {
+            id: idEdit ? parseInt(idEdit) : Date.now(),
+            tipo: 'receita',
+            data: document.getElementById('recData').value,
+            dataServico: document.getElementById('recDataServico').value,
+            valor: parseFloat(document.getElementById('recValor').value),
+            cpfPag: document.getElementById('recCpfPag').value,
+            cpfBen: document.getElementById('recCpfBen').value,
+            desc: document.getElementById('recDesc').value
+        };
+
+        if(!dados.data || isNaN(dados.valor) || !dados.cpfPag || !dados.desc) {
+            alert("Preencha Data, Valor, CPF Pagador e Descrição.");
+            return;
+        }
+
+        if(idEdit) {
+            const index = transacoes.findIndex(t => t.id === parseInt(idEdit));
+            if(index !== -1) transacoes[index] = dados;
+            cancelarEdicao('receita');
+        } else {
+            transacoes.push(dados);
+            limparForm('receita');
+        }
+        salvarLocal();
+    }
+
+    // --- DESPESA ---
+    function salvarDespesa() {
+        const idEdit = document.getElementById('despIdEdit').value;
+        const categoria = document.getElementById('despCategoria').value;
+        const complemento = document.getElementById('despDesc').value;
+        
+        const dados = {
+            id: idEdit ? parseInt(idEdit) : Date.now(),
+            tipo: 'despesa',
+            data: document.getElementById('despData').value,
+            valor: parseFloat(document.getElementById('despValor').value),
+            desc: complemento,
+            doc: document.getElementById('despDoc').value,
+            categoriaRaw: categoria
+        };
+
+        if(!dados.data || isNaN(dados.valor) || !dados.categoriaRaw) {
+            alert("Preencha Data, Valor e Categoria.");
+            return;
+        }
+
+        if(idEdit) {
+            const index = transacoes.findIndex(t => t.id === parseInt(idEdit));
+            if(index !== -1) transacoes[index] = dados;
+            cancelarEdicao('despesa');
+        } else {
+            transacoes.push(dados);
+            limparForm('despesa');
+        }
+        salvarLocal();
+    }
+
+    // --- FUNÇÕES DE AÇÃO ---
+    function editarItem(id) {
+        const item = transacoes.find(t => t.id === id);
+        if(!item) return;
+        window.scrollTo(0,0);
+
+        if(item.tipo === 'receita') {
+            document.getElementById('recIdEdit').value = item.id;
+            document.getElementById('recData').value = item.data;
+            document.getElementById('recDataServico').value = item.dataServico || item.data;
+            document.getElementById('recValor').value = item.valor;
+            document.getElementById('recCpfPag').value = item.cpfPag;
+            document.getElementById('recCpfBen').value = item.cpfBen;
+            document.getElementById('recDesc').value = item.desc;
+            
+            ativarModoEdicao('receita');
+            var tab = new bootstrap.Tab(document.querySelector('#pills-tab button[data-bs-target="#pills-receita"]'));
+            tab.show();
+        } else {
+            document.getElementById('despIdEdit').value = item.id;
+            document.getElementById('despData').value = item.data;
+            document.getElementById('despValor').value = item.valor;
+            document.getElementById('despDoc').value = item.doc;
+            document.getElementById('despCategoria').value = item.categoriaRaw || '';
+            document.getElementById('despDesc').value = item.desc || '';
+
+            ativarModoEdicao('despesa');
+            var tab = new bootstrap.Tab(document.querySelector('#pills-tab button[data-bs-target="#pills-despesa"]'));
+            tab.show();
+        }
+    }
+
+    function duplicarItem(id) {
+        const item = transacoes.find(t => t.id === id);
+        if(!item) return;
+        window.scrollTo(0,0);
+
+        if(item.tipo === 'receita') {
+            document.getElementById('recCpfPag').value = item.cpfPag;
+            document.getElementById('recCpfBen').value = item.cpfBen;
+            document.getElementById('recDesc').value = item.desc;
+            document.getElementById('recValor').value = item.valor;
+            document.getElementById('recData').value = item.data;
+            document.getElementById('recDataServico').value = item.dataServico || item.data;
+            
+            var tab = new bootstrap.Tab(document.querySelector('#pills-tab button[data-bs-target="#pills-receita"]'));
+            tab.show();
+            alert("Dados copiados para o formulário! Confirme e Salve.");
+        } else {
+            document.getElementById('despValor').value = item.valor;
+            document.getElementById('despDoc').value = item.doc;
+            document.getElementById('despCategoria').value = item.categoriaRaw || '';
+            document.getElementById('despDesc').value = item.desc || '';
+            
+            // Avança 1 mês
+            let d = new Date(item.data);
+            d.setMonth(d.getMonth() + 1);
+            document.getElementById('despData').value = d.toISOString().split('T')[0];
+
+            var tab = new bootstrap.Tab(document.querySelector('#pills-tab button[data-bs-target="#pills-despesa"]'));
+            tab.show();
+            alert("Despesa copiada para o mês seguinte! Confirme e Salve.");
+        }
+    }
+
+    function repetirUltimoRec() {
+        // Pega a última receita do array
+        const receitas = transacoes.filter(t => t.tipo === 'receita');
+        if(receitas.length === 0) return alert("Nenhum registro anterior.");
+        const ultimo = receitas[receitas.length - 1];
+        
+        document.getElementById('recCpfPag').value = ultimo.cpfPag;
+        document.getElementById('recCpfBen').value = ultimo.cpfBen;
+        document.getElementById('recDesc').value = ultimo.desc;
+    }
+
+    function ativarModoEdicao(tipo) {
+        if(tipo === 'receita') {
+            document.getElementById('btnSalvarRec').innerText = "SALVAR ALTERAÇÃO";
+            document.getElementById('btnSalvarRec').classList.add('btn-warning');
+            document.getElementById('btnCancelRec').classList.remove('d-none');
+            document.getElementById('cardFormReceita').classList.add('editing-mode');
+        } else {
+            document.getElementById('btnSalvarDesp').innerText = "SALVAR ALTERAÇÃO";
+            document.getElementById('btnCancelDesp').classList.remove('d-none');
+            document.getElementById('cardFormDespesa').classList.add('editing-mode');
+        }
+    }
+
+    function cancelarEdicao(tipo) {
+        if(tipo === 'receita') {
+            document.getElementById('recIdEdit').value = '';
+            limparForm('receita');
+            document.getElementById('btnSalvarRec').innerText = "+ ADICIONAR RECIBO";
+            document.getElementById('btnSalvarRec').classList.remove('btn-warning');
+            document.getElementById('btnCancelRec').classList.add('d-none');
+            document.getElementById('cardFormReceita').classList.remove('editing-mode');
+        } else {
+            document.getElementById('despIdEdit').value = '';
+            limparForm('despesa');
+            document.getElementById('btnSalvarDesp').innerText = "+ ADICIONAR DESPESA";
+            document.getElementById('btnCancelDesp').classList.add('d-none');
+            document.getElementById('cardFormDespesa').classList.remove('editing-mode');
+        }
+    }
+
+    function atualizarTabelas() {
+        const receitas = transacoes.filter(t => t.tipo === 'receita').sort((a,b) => b.data.localeCompare(a.data));
+        const despesas = transacoes.filter(t => t.tipo === 'despesa').sort((a,b) => b.data.localeCompare(a.data));
+
+        // Render Receita
+        const tbodyRec = document.querySelector('#tabelaReceitas tbody');
+        tbodyRec.innerHTML = '';
+        let totalRec = 0;
+        receitas.forEach(r => {
+            totalRec += r.valor;
+            tbodyRec.innerHTML += `
+                <tr>
+                    <td><small class="text-muted">Pg:</small> ${fmtData(r.data)}<br><small class="text-muted">Sv:</small> ${fmtData(r.dataServico||r.data)}</td>
+                    <td><small>Pag: ${r.cpfPag}</small><br><small class="text-muted">Ben: ${r.cpfBen || '-'}</small></td>
+                    <td>${r.desc}</td>
+                    <td class="fw-bold text-primary">${fmtMoeda(r.valor)}</td>
+                    <td class="text-end">
+                        <button class="btn btn-dup me-1 btn-sm" onclick="duplicarItem(${r.id})" title="Duplicar"><i class="bi bi-files"></i></button>
+                        <button class="btn btn-edit me-1 btn-sm" onclick="editarItem(${r.id})" title="Editar"><i class="bi bi-pencil-fill"></i></button>
+                        <button class="btn btn-danger-custom btn-sm" onclick="removerItem(${r.id})" title="Excluir"><i class="bi bi-trash-fill"></i></button>
+                    </td>
+                </tr>`;
+        });
+
+        // Render Despesa
+        const tbodyDesp = document.querySelector('#tabelaDespesas tbody');
+        tbodyDesp.innerHTML = '';
+        let totalDesp = 0;
+        despesas.forEach(d => {
+            totalDesp += d.valor;
+            tbodyDesp.innerHTML += `
+                <tr>
+                    <td>${fmtData(d.data)}</td>
+                    <td><strong>${d.categoriaRaw}</strong><br><small class="text-muted">${d.desc}</small></td>
+                    <td class="fw-bold text-danger">${fmtMoeda(d.valor)}</td>
+                    <td class="text-end">
+                        <button class="btn btn-dup me-1 btn-sm" onclick="duplicarItem(${d.id})" title="Copiar p/ próx mês"><i class="bi bi-files"></i></button>
+                        <button class="btn btn-edit me-1 btn-sm" onclick="editarItem(${d.id})"><i class="bi bi-pencil-fill"></i></button>
+                        <button class="btn btn-danger-custom btn-sm" onclick="removerItem(${d.id})"><i class="bi bi-trash-fill"></i></button>
+                    </td>
+                </tr>`;
+        });
+
+        document.getElementById('dashReceita').innerText = fmtMoeda(totalRec);
+        document.getElementById('dashDespesa').innerText = fmtMoeda(totalDesp);
+        document.getElementById('msgReceitaVazia').style.display = receitas.length ? 'none' : 'block';
+        document.getElementById('msgDespesaVazia').style.display = despesas.length ? 'none' : 'block';
+    }
+
+    function removerItem(id) {
+        if(confirm("Excluir item?")) {
+            transacoes = transacoes.filter(t => t.id !== id);
+            salvarLocal();
+        }
+    }
+    
+    function limparForm(tipo) {
+        if(tipo === 'receita') {
+            document.getElementById('recValor').value = '';
+            document.getElementById('recCpfPag').value = '';
+            document.getElementById('recCpfBen').value = '';
+            document.getElementById('recDesc').value = '';
+            document.getElementById('checkMesmoCpf').checked = false;
+        } else {
+            document.getElementById('despValor').value = '';
+            document.getElementById('despDesc').value = '';
+            document.getElementById('despDoc').value = '';
+            document.getElementById('despCategoria').value = '';
+        }
+    }
+
+    function limparLista(tipo) {
+        if(confirm("ATENÇÃO: Isso apagará TODOS os itens da lista. Confirma?")) {
+            transacoes = transacoes.filter(t => t.tipo !== tipo);
+            salvarLocal();
+        }
+    }
+
+    function copingCpf() { document.getElementById('recCpfBen').value = document.getElementById('recCpfPag').value; }
+    function copiarCpfCheckbox() {
+        if(document.getElementById('checkMesmoCpf').checked) copingCpf();
+        else document.getElementById('recCpfBen').value = '';
+    }
+
+    // --- EXPORTAÇÃO ---
+    function exportarCarneLeao() {
+        const list = transacoes.filter(t => t.tipo === 'receita');
+        if(!list.length) return alert("Sem dados.");
+        
+        // Layout Oficial Receita Federal (Padrão Web Importação)
+        // CPF Titular;Data;CPF Pagador;CPF Beneficiario;Valor;Codigo;Descricao
+        let csv = "\ufeffCPF Titular;Data;CPF Pagador;CPF Beneficiario;Valor;Codigo;Descricao\n";
+        list.forEach(r => {
+            // Inclui data do serviço na descrição para clareza fiscal
+            let descFull = r.desc + (r.dataServico ? ` (Ref: ${fmtData(r.dataServico)})` : "");
+            csv += `${config.cpf};${fmtData(r.data)};${r.cpfPag};${r.cpfBen||r.cpfPag};${r.valor.toFixed(2).replace('.',',')};${config.ocupacao};${descFull}\n`;
+        });
+        download(csv, 'Importacao_Receitas_CarneLeao.csv');
+    }
+
+    function exportarCarneLeaoDespesa() {
+         const list = transacoes.filter(t => t.tipo === 'despesa');
+        if(!list.length) return alert("Sem dados.");
+        // Layout: Data;Valor;Codigo;Historico
+        let csv = "\ufeffData;Valor;Codigo;Historico\n";
+        list.forEach(d => {
+             // O código fica em branco para o usuário mapear na importação ou o sistema assumir 'Outros'
+             let descFull = `${d.categoriaRaw} - ${d.desc}`;
+             if(d.doc) descFull += ` (Doc: ${d.doc})`;
+             csv += `${fmtData(d.data)};${d.valor.toFixed(2).replace('.',',')};;${descFull}\n`;
+        });
+        download(csv, 'Importacao_Despesas_CarneLeao.csv');
+    }
+
+    function exportarExcel(tipo) {
+        const list = transacoes.filter(t => t.tipo === tipo);
+        if(!list.length) return alert("Sem dados.");
+
+        let csv = "\ufeff";
+        if(tipo === 'receita') {
+            csv += "Data Pagamento;Data Servico;CPF Pagador;CPF Benef;Descricao;Valor;Cod. Ocupacao\n";
+            list.forEach(r => csv += `${fmtData(r.data)};${fmtData(r.dataServico||r.data)};${r.cpfPag};${r.cpfBen};${r.desc};${r.valor.toFixed(2).replace('.',',')};${config.ocupacao}\n`);
+        } else {
+            csv += "Data;Categoria;Detalhes;Documento;Valor\n";
+            list.forEach(d => csv += `${fmtData(d.data)};${d.categoriaRaw || ''};${d.desc};${d.doc};${d.valor.toFixed(2).replace('.',',')}\n`);
+        }
+        download(csv, `Relatorio_Controle_${tipo}.csv`);
+    }
+
+    function download(content, filename) {
+        const a = document.createElement("a");
+        a.href = "data:text/csv;charset=utf-8," + encodeURI(content);
+        a.download = filename;
+        a.click();
+    }
+
+    function baixarBackup() {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({transacoes, config}));
+        const a = document.createElement('a');
+        a.href = dataStr;
+        a.download = "backup_empodera_conta.json";
+        a.click();
+    }
+    
+    function restaurarBackup(input) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const data = JSON.parse(e.target.result);
+            if(data.transacoes) {
+                transacoes = data.transacoes;
+                config = data.config || {};
+                salvarLocal();
+                alert("Restaurado com sucesso!");
+                location.reload();
+            }
+        };
+        reader.readAsText(input.files[0]);
+    }
+
+    function fmtData(d) { if(!d) return ''; const p=d.split('-'); return `${p[2]}/${p[1]}/${p[0]}`; }
+    function fmtMoeda(v) { return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+    function verificarLogo() {
+        const img = document.getElementById('logoImage');
+        img.onerror = function() { img.style.display='none'; document.getElementById('logoText').style.display='inline'; }
+    }
+    function copiarCpf() { document.getElementById('recCpfBen').value = document.getElementById('recCpfPag').value; }
+</script>
+</body>
+</html>
