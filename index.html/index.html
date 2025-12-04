@@ -23,7 +23,7 @@
         body { background-color: var(--cream); font-family: 'Lato', sans-serif; color: #333; padding-bottom: 80px; }
         h1, h2, h3, h4, .serif-font { font-family: 'Playfair Display', serif; }
 
-        /* Navbar (Sem ser fixa) */
+        /* Navbar */
         .navbar-custom { 
             background: rgba(255,255,255,0.98); 
             box-shadow: 0 4px 15px rgba(212,175,55,0.1); 
@@ -31,7 +31,7 @@
             margin-bottom: 20px;
         }
         .navbar-brand img { 
-            max-height: 140px; /* Logo Grande mantido */
+            max-height: 140px; 
             width: auto;
         }
 
@@ -246,7 +246,7 @@
                             <input type="hidden" id="despIdEdit">
                             
                             <div class="alert alert-light border small text-muted mb-4 rounded-3">
-                                <i class="bi bi-pencil-square text-danger me-1"></i> Você pode selecionar uma categoria da lista ou <strong>digitar uma nova</strong>.
+                                <i class="bi bi-pencil-square text-danger me-1"></i> Selecione a categoria (Dedutível ou Não) abaixo:
                             </div>
 
                             <div class="row g-3">
@@ -259,28 +259,54 @@
                                     <input type="number" id="despValor" class="form-control" placeholder="0,00" step="0.01">
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="small text-muted fw-bold text-uppercase">Categoria / Natureza *</label>
-                                    <input class="form-control" list="listaCategorias" id="despCategoria" placeholder="Selecione ou digite...">
+                                    <label class="small text-muted fw-bold text-uppercase">Categoria / Plano de Contas *</label>
+                                    <input class="form-control" list="listaCategorias" id="despCategoria" placeholder="Busque por nome ou código...">
                                     <datalist id="listaCategorias">
-                                        <option value="Aluguel de imóvel profissional">
-                                        <option value="Condomínio">
-                                        <option value="IPTU">
-                                        <option value="Energia elétrica">
-                                        <option value="Água e Esgoto">
-                                        <option value="Telefone/Internet">
-                                        <option value="ISS">
-                                        <option value="Taxas de Conselho (CRM/OAB/CRC)">
-                                        <option value="Previdência Oficial (INSS)">
-                                        <option value="Material de Consumo">
-                                        <option value="Folha de Pagamento">
-                                        <option value="Honorários Contábeis">
-                                        <option value="Propaganda e Publicidade">
-                                        <option value="Congressos e Seminários">
+                                        <option value="[DEDUTÍVEL] 01.00001 - Água do escritório/consultório">
+                                        <option value="[DEDUTÍVEL] 01.00002 - Aluguel do escritório/consultório">
+                                        <option value="[DEDUTÍVEL] 01.00003 - Condomínio do escritório/consultório">
+                                        <option value="[DEDUTÍVEL] 01.00004 - Contribuições obrigatórias a entidades de classe">
+                                        <option value="[DEDUTÍVEL] 01.00005 - Cópia e autenticação de documentos">
+                                        <option value="[DEDUTÍVEL] 01.00006 - Emolumentos pagos a terceiros">
+                                        <option value="[DEDUTÍVEL] 01.00007 - Energia do escritório/consultório">
+                                        <option value="[DEDUTÍVEL] 01.00008 - Gás do escritório/consultório">
+                                        <option value="[DEDUTÍVEL] 01.00009 - IPTU do escritório/consultório pago pelo contribuinte">
+                                        <option value="[DEDUTÍVEL] 01.00010 - ISS">
+                                        <option value="[DEDUTÍVEL] 01.00011 - Material de conservação e limpeza">
+                                        <option value="[DEDUTÍVEL] 01.00012 - Material de escritório">
+                                        <option value="[DEDUTÍVEL] 01.00013 - Remuneração a terceiros (INSS/FGTS)">
+                                        <option value="[DEDUTÍVEL] 01.00014 - Telefone do escritório/consultório">
+                                        <option value="[DEDUTÍVEL] 01.00015 - GOOGLE ONE - Armazenamento Docs">
+                                        <option value="[DEDUTÍVEL] 01.00016 - APPLE.COM/BILL - Armazenamento Docs">
+                                        <option value="[DEDUTÍVEL] 01.00017 - JUSBRASIL - Consultoria Juridica">
+                                        <option value="[DEDUTÍVEL] 01.00018 - Cursos de Capacitação Tecnica">
+                                        <option value="[DEDUTÍVEL] 01.00019 - Cartório">
+                                        <option value="[DEDUTÍVEL] 01.00020 - Contabilidade">
+                                        <option value="[DEDUTÍVEL] 01.00021 - Taxa de Alvará">
+                                        
+                                        <option value="[NÃO DEDUTÍVEL] 01.00001 - Aplicação de capital">
+                                        <option value="[NÃO DEDUTÍVEL] 01.00002 - Aquisição de computador">
+                                        <option value="[NÃO DEDUTÍVEL] 01.00003 - Aquisição de linha/aparelho telefônico">
+                                        <option value="[NÃO DEDUTÍVEL] 01.00004 - Aquisição de máquina e equipamento">
+                                        <option value="[NÃO DEDUTÍVEL] 01.00005 - Leasing de automóveis/equipamentos">
+                                        <option value="[NÃO DEDUTÍVEL] 01.00006 - Carnê-leão pago">
+                                        <option value="[NÃO DEDUTÍVEL] 01.00007 - Combustível">
+                                        <option value="[NÃO DEDUTÍVEL] 01.00008 - Conservação/reforma imóvel contribuinte">
+                                        <option value="[NÃO DEDUTÍVEL] 01.00009 - Depreciação de instalações e equipamentos">
+                                        <option value="[NÃO DEDUTÍVEL] 01.00010 - Despesas de locomoção e transporte">
+                                        <option value="[NÃO DEDUTÍVEL] 01.00011 - Enciclopédia ou livros/revistas">
+                                        <option value="[NÃO DEDUTÍVEL] 01.00012 - Estacionamento">
+                                        <option value="[NÃO DEDUTÍVEL] 01.00013 - IPTU de imóvel residencial">
+                                        <option value="[NÃO DEDUTÍVEL] 01.00014 - Manutenção do veículo">
+                                        <option value="[NÃO DEDUTÍVEL] 01.00015 - Imposto complementar pago">
+                                        <option value="[NÃO DEDUTÍVEL] 01.00016 - Seguro de vida">
+                                        <option value="[NÃO DEDUTÍVEL] 01.00017 - Seguro de imóvel residencial">
+                                        <option value="[NÃO DEDUTÍVEL] 01.00018 - Seguro de carro">
                                     </datalist>
                                 </div>
                                 <div class="col-md-6">
                                     <label class="small text-muted fw-bold text-uppercase">Detalhes / Fornecedor</label>
-                                    <input type="text" id="despDesc" class="form-control" placeholder="Ex: Imobiliária Silva / Papelaria...">
+                                    <input type="text" id="despDesc" class="form-control" placeholder="Ex: Papelaria Silva...">
                                 </div>
                                 <div class="col-md-6">
                                     <label class="small text-muted fw-bold text-uppercase">CPF/CNPJ Fornecedor</label>
@@ -513,7 +539,6 @@
     }
 
     function repetirUltimoRec() {
-        // Pega a última receita do array
         const receitas = transacoes.filter(t => t.tipo === 'receita');
         if(receitas.length === 0) return alert("Nenhum registro anterior.");
         const ultimo = receitas[receitas.length - 1];
@@ -637,34 +662,75 @@
         else document.getElementById('recCpfBen').value = '';
     }
 
-    // --- EXPORTAÇÃO ---
+    // --- FUNÇÕES AUXILIARES DE LIMPEZA ---
+    function apenasNumeros(str) {
+        return str ? str.toString().replace(/\D/g, '') : '';
+    }
+
+    // --- EXPORTAÇÃO CARNÊ LEÃO (VALIDADA) ---
     function exportarCarneLeao() {
         const list = transacoes.filter(t => t.tipo === 'receita');
-        if(!list.length) return alert("Sem dados.");
+        if(!list.length) return alert("Sem dados para exportar.");
         
-        // Layout Oficial Receita Federal (Padrão Web Importação)
-        // CPF Titular;Data;CPF Pagador;CPF Beneficiario;Valor;Codigo;Descricao
-        let csv = "\ufeffCPF Titular;Data;CPF Pagador;CPF Beneficiario;Valor;Codigo;Descricao\n";
+        if(!config.cpf || !config.ocupacao) {
+            alert("Atenção: Configure seu CPF e Ocupação na tela de receitas antes de exportar.");
+            return;
+        }
+
+        // Layout Oficial do PDF/CSV (Trabalho Não Assalariado)
+        // 1) Data; 2) Cod; 3) Ocup; 4) Val; 5) Ded; 6) Hist; 7) PF; 8) CPFPag; 9) CPFBen; 10) Ind; 11) CNPJ; 12) Ind; 13) Val
+        let csv = ""; 
         list.forEach(r => {
-            // Inclui data do serviço na descrição para clareza fiscal
+            let cpfPagador = apenasNumeros(r.cpfPag);
+            let cpfBenef = r.cpfBen ? apenasNumeros(r.cpfBen) : cpfPagador; 
+            let codOcupacao = apenasNumeros(config.ocupacao);
             let descFull = r.desc + (r.dataServico ? ` (Ref: ${fmtData(r.dataServico)})` : "");
-            csv += `${config.cpf};${fmtData(r.data)};${r.cpfPag};${r.cpfBen||r.cpfPag};${r.valor.toFixed(2).replace('.',',')};${config.ocupacao};${descFull}\n`;
+            
+            // Valor no formato 9999,99 (sem milhar, com vírgula)
+            let valorFormatado = r.valor.toFixed(2).replace('.', ',');
+
+            // Assumindo recebimento de PF (Padrão para médicos/advogados em consultório)
+            // Ordem rigorosa do CSV Oficial:
+            csv += `${fmtData(r.data)};R01.001.001;${codOcupacao};${valorFormatado};;${descFull};PF;${cpfPagador};${cpfBenef};;;;;\n`;
         });
-        download(csv, 'Importacao_Receitas_CarneLeao.csv');
+        
+        download(csv, 'RECEITAS_CarneLeao_Oficial.csv');
     }
 
     function exportarCarneLeaoDespesa() {
          const list = transacoes.filter(t => t.tipo === 'despesa');
         if(!list.length) return alert("Sem dados.");
-        // Layout: Data;Valor;Codigo;Historico
-        let csv = "\ufeffData;Valor;Codigo;Historico\n";
+        
+        // Layout Oficial do PDF/CSV (Pagamentos Padrão)
+        // 1) Data; 2) Codigo (P10...); 3) Valor; 4) Histórico
+        let csv = "";
         list.forEach(d => {
-             // O código fica em branco para o usuário mapear na importação ou o sistema assumir 'Outros'
-             let descFull = `${d.categoriaRaw} - ${d.desc}`;
-             if(d.doc) descFull += ` (Doc: ${d.doc})`;
-             csv += `${fmtData(d.data)};${d.valor.toFixed(2).replace('.',',')};;${descFull}\n`;
+             // Tratamento do Código da Categoria
+             let catFull = d.categoriaRaw || "";
+             let prefixo = "";
+             
+             // Identifica se é Dedutível (P10) ou Não (P11) e extrai o código numérico
+             if(catFull.includes("[DEDUTÍVEL]")) prefixo = "P10.";
+             else if(catFull.includes("[NÃO DEDUTÍVEL]")) prefixo = "P11.";
+             
+             // Extrai o número "01.00001" da string "[DEDUTÍVEL] 01.00001 - Água..."
+             let match = catFull.match(/\d{2}\.\d{5}/);
+             let codigoFinal = (match && prefixo) ? (prefixo + match[0]) : "";
+
+             if(!codigoFinal) {
+                 // Se não achar código, deixa em branco pro usuário ver o erro no Excel antes de importar, ou usa genérico
+                 console.warn("Código não identificado para:", catFull);
+             }
+
+             let docPrestador = apenasNumeros(d.doc);
+             // Como não tem coluna de CNPJ fornecedor, colocamos no histórico
+             let descFull = `${d.desc}` + (docPrestador ? ` (Doc: ${docPrestador})` : "") + ` [${catFull.split('-')[1] || ''}]`; 
+             let valorFormatado = d.valor.toFixed(2).replace('.', ',');
+
+             // Ordem rigorosa: Data;Código;Valor;Histórico
+             csv += `${fmtData(d.data)};${codigoFinal};${valorFormatado};${descFull}\n`;
         });
-        download(csv, 'Importacao_Despesas_CarneLeao.csv');
+        download(csv, 'DESPESAS_CarneLeao_Oficial.csv');
     }
 
     function exportarExcel(tipo) {
@@ -683,10 +749,13 @@
     }
 
     function download(content, filename) {
+        const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
-        a.href = "data:text/csv;charset=utf-8," + encodeURI(content);
+        a.href = url;
         a.download = filename;
         a.click();
+        URL.revokeObjectURL(url);
     }
 
     function baixarBackup() {
@@ -700,13 +769,17 @@
     function restaurarBackup(input) {
         const reader = new FileReader();
         reader.onload = function(e) {
-            const data = JSON.parse(e.target.result);
-            if(data.transacoes) {
-                transacoes = data.transacoes;
-                config = data.config || {};
-                salvarLocal();
-                alert("Restaurado com sucesso!");
-                location.reload();
+            try {
+                const data = JSON.parse(e.target.result);
+                if(data.transacoes) {
+                    transacoes = data.transacoes;
+                    config = data.config || {};
+                    salvarLocal();
+                    alert("Restaurado com sucesso!");
+                    location.reload();
+                }
+            } catch(err) {
+                alert("Erro ao ler arquivo de backup.");
             }
         };
         reader.readAsText(input.files[0]);
@@ -716,7 +789,7 @@
     function fmtMoeda(v) { return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
     function verificarLogo() {
         const img = document.getElementById('logoImage');
-        img.onerror = function() { img.style.display='none'; document.getElementById('logoText').style.display='inline'; }
+        if(img) img.onerror = function() { img.style.display='none'; document.getElementById('logoText').style.display='inline'; }
     }
     function copiarCpf() { document.getElementById('recCpfBen').value = document.getElementById('recCpfPag').value; }
 </script>
